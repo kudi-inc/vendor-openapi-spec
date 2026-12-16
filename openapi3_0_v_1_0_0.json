@@ -3414,7 +3414,7 @@
           },
           {
             "description": "Merchant's email address",
-            "example": "abcde@gmail.com",
+            "example": "jane.doe@example.com",
             "in": "query",
             "name": "customerEmail",
             "schema": {
@@ -17550,7 +17550,7 @@
                   "code": "00",
                   "description": "SUCCESS",
                   "data": {
-                    "customerAccountName": "Kolapo Ojo",
+                    "customerAccountName": "Jane Doe",
                     "mandateId": "c93e1e1b-85f5-461e-8b9b-74ee091d4aa4",
                     "customerAccountNumber": "80793414434",
                     "mandateStatus": "Active",
@@ -17618,12 +17618,12 @@
                   "data": {
                     "status": "ACTIVE",
                     "customerAccountNumber": "8033234423",
-                    "customerAccountName": "Kolapo Adeoti",
+                    "customerAccountName": "John Doe",
                     "bankCode": "057",
                     "amount": 100.0,
-                    "customerName": "Kolapo Adeoti",
+                    "customerName": "John Doe",
                     "customerAddress": "maryland Ikeja computer village",
-                    "customerEmail": "kolapoadeoti@gmail.com",
+                    "customerEmail": "jane.doe@example.com",
                     "customerPhoneNumber": "08033234423",
                     "merchantReference": "120033124001",
                     "frequency": "VARIABLE",
@@ -17756,9 +17756,9 @@
               "example": {
                 "customerAccountNumber": "0212343456",
                 "bankCode": "101",
-                "customerName": "Kolapo Ojo",
+                "customerName": "Jane Doe",
                 "customerAddress": "maryland Ikeja computer village",
-                "customerAccountName": "Kolapo Ojo",
+                "customerAccountName": "Jane Doe",
                 "amount": 100,
                 "frequency": "WEEKLY",
                 "narration": "test e mandate response",
@@ -17766,7 +17766,7 @@
                 "merchantReference": "12003074001",
                 "startDate": "2025-08-29T14:58",
                 "endDate": "2025-08-30T10:40",
-                "customerEmail": "kolapo@gmail.com",
+                "customerEmail": "jane.doe@example.com",
                 "startImmediately": true
               }
             }
@@ -17868,6 +17868,7 @@
     },
     "/v1/global-payout/transfer/authorize": {
       "post": {
+        "security": [{"BearerAuth": []}],
         "description": "Initiate and authorize a cross-border transfer. Manages the complete transfer lifecycle from initiation to final authorization. Supports BANK, MobileMoney, INTERAC, FASTER_PAYMENTS, SEPA, ACH, and WIRE payment methods.",
         "operationId": "Authorize Transfer",
         "parameters": [
@@ -18218,6 +18219,7 @@
     },
     "/v1/global-payout/exchange/authorize": {
       "post": {
+        "security": [{"BearerAuth": []}],
         "description": "Transfer funds between your own accounts in different currencies.",
         "operationId": "Authorize Exchange",
         "parameters": [
@@ -18368,6 +18370,7 @@
     },
     "/v1/global-payout/money/convert": {
       "post": {
+        "security": [{"BearerAuth": []}],
         "description": "Calculate a currency conversion and lock an exchange rate before initiating a transfer.",
         "operationId": "Convert Money",
         "parameters": [
@@ -18508,6 +18511,7 @@
     },
     "/v1/global-payout/exchange-rates": {
       "get": {
+        "security": [{"BearerAuth": []}],
         "description": "Retrieve the latest exchange rates for a currency pair before initiating a transfer.",
         "operationId": "Fetch Exchange Rates",
         "parameters": [
@@ -18624,6 +18628,7 @@
     },
     "/v1/global-payout/transactions/{transactionId}": {
       "get": {
+        "security": [{"BearerAuth": []}],
         "description": "Track the status of any Global Payout transaction using its transaction ID.",
         "operationId": "Fetch Global Payout Transaction",
         "parameters": [
@@ -18720,6 +18725,7 @@
     },
     "/v1/global-payout/payment-methods": {
       "get": {
+        "security": [{"BearerAuth": []}],
         "description": "Returns all supported payment methods and their method-specific requirements. Filter by code or name to retrieve a specific method.",
         "operationId": "Fetch Payment Methods",
         "parameters": [
@@ -18918,6 +18924,7 @@
     },
     "/v1/global-payout/bank/providers": {
       "get": {
+        "security": [{"BearerAuth": []}],
         "description": "Returns available bank, institution, or mobile money providers. Use isMobileMoney=false for bank/institution providers and isMobileMoney=true for mobile money providers. Use code as institutionCode and displayName as institutionName in Authorize Transfer.",
         "operationId": "List Institution Providers",
         "parameters": [
@@ -19008,6 +19015,7 @@
     },
     "/v1/global-payout/accounts": {
       "get": {
+        "security": [{"BearerAuth": []}],
         "description": "Retrieve all of your currency wallets and their balances (e.g. CAD, USD) under your parent accountId. Use this to check a non-NGN balance instead of the NGN-only parent account endpoint.",
         "operationId": "Fetch Global Payout Accounts",
         "parameters": [
@@ -19147,6 +19155,7 @@
     },
     "/v1/global-payout/accounts/{accountId}": {
       "get": {
+        "security": [{"BearerAuth": []}],
         "description": "Retrieve the details and balance of a single Global Payout account by its account ID.",
         "operationId": "Fetch Global Payout Account",
         "parameters": [
@@ -19275,6 +19284,7 @@
     },
     "/v1/sandbox/global-payout/accounts": {
       "get": {
+        "security": [{"BearerAuth": []}],
         "description": "Sandbox version of Fetch Global Payout Accounts. Returns canned multi-currency account data for use in testing.",
         "operationId": "Fetch Global Payout Accounts (Sandbox)",
         "parameters": [
@@ -19395,6 +19405,7 @@
     },
     "/v1/sandbox/global-payout/accounts/{accountId}": {
       "get": {
+        "security": [{"BearerAuth": []}],
         "description": "Sandbox version of Fetch Global Payout Account. Returns canned account details and balance for the given account ID, for use in testing.",
         "operationId": "Fetch Global Payout Account (Sandbox)",
         "parameters": [
@@ -19502,6 +19513,7 @@
     },
     "/v1/global-collection/inflow/initiate": {
       "post": {
+        "security": [{"BearerAuth": []}],
         "description": "Trigger a mobile money collection request from a customer.",
         "operationId": "Initiate Mobile Money Inflow",
         "parameters": [
@@ -19619,6 +19631,7 @@
     },
     "/v1/global-collection/transactions/{transactionId}": {
       "get": {
+        "security": [{"BearerAuth": []}],
         "description": "Retrieve the status of an initiated mobile money collection.",
         "operationId": "Fetch Collection Transaction",
         "parameters": [
@@ -19731,6 +19744,7 @@
     },
     "/v1/checkout/order/cancel": {
       "post": {
+        "security": [{"BearerAuth": []}],
         "description": "Use this endpoint to cancel an incomplete or pending checkout order.",
         "operationId": "Cancel checkout order",
         "summary": "Cancel Checkout Order",
@@ -19867,6 +19881,7 @@
     },
     "/v1/global-collection/drc/inflow/providers": {
       "get": {
+        "security": [{"BearerAuth": []}],
         "description": "Returns the list of mobile money providers supported for DRC inflow. Use the returned code values as the topupVendor in the Initiate Mobile Money Inflow request.",
         "operationId": "Fetch DRC Inflow Providers",
         "parameters": [
@@ -19949,6 +19964,7 @@
     },
     "/v1/sandbox/global-collection/drc/inflow/providers": {
       "get": {
+        "security": [{"BearerAuth": []}],
         "description": "Sandbox version of Fetch DRC Inflow Providers. Returns the same static list of mobile money providers supported for DRC inflow for use in testing.",
         "operationId": "Fetch DRC Inflow Providers (Sandbox)",
         "parameters": [
@@ -20257,7 +20273,7 @@
           "customerEmail": {
             "type": "string",
             "description": "Customer email",
-            "example": "abcde@gmail.com"
+            "example": "jane.doe@example.com"
           },
           "amount": {
             "type": "number",
@@ -20279,7 +20295,7 @@
           "businessEmail": {
             "type": "string",
             "description": "Business email",
-            "example": "abcde@gmail.com"
+            "example": "jane.doe@example.com"
           },
           "businessLogo": {
             "type": "string",
@@ -20643,7 +20659,7 @@
           "customerEmail": {
             "type": "string",
             "description": "Customer email",
-            "example": "abcde@gmail.com"
+            "example": "jane.doe@example.com"
           },
           "amount": {
             "type": "number",
@@ -20864,7 +20880,7 @@
           "customerEmail": {
             "type": "string",
             "description": "customer email",
-            "example": "abcde@gmail.com"
+            "example": "jane.doe@example.com"
           },
           "amount": {
             "type": "number",
@@ -21993,7 +22009,7 @@
           "access_token": {
             "type": "string",
             "description": "A JWT (Json Web Token) token used to grant access to resources on the Nomba API.",
-            "example": "eyJhbGciOiJIUzI1NiJ9.eyJHOjhmYWM4M2FjLTc2YjAtNDM1Zi1hYTM1LThkOTU3ZGQ5MjdkZCI6Ikc6OGZhYzgzYWMtNzZiMC00MzVmLWFhMzUtOGQ5NTdkZDkyN2RkIiwiUjpURUFNU19PV05FUiI6IlI6VEVBTVNfT1dORVIiLCJFbWFpbDp2aWN0b3JzaG9hZ2FAZ21haWwuY29tIjoiRW1haWw6dmljdG9yc2hvYWdhQGdtYWlsLmNvbSIsImlhdCI6MTY4MTkxODU3OSwic3ViIjoiNWUyNmNmYjAtNTI5Zi00MTdiLWI4ZDItYWJjNDcxZjRjOWRiIiwiZXhwIjoxNjgxOTIyMTc5fQ.lQOsyhR1gajKdzE9IHQEtxhQyUrArctEDZiP9pWVTFY",
+            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
             "maxLength": 600,
             "minLength": 300
           },
@@ -22046,7 +22062,7 @@
           "access_token": {
             "type": "string",
             "description": "The JWT (Json Web Token) token to be revoked",
-            "example": "eyJhbGciOiJIUzI1NiJ9.eyJHOjhmYWM4M2FjLTc2YjAtNDM1Zi1hYTM1LThkOTU3ZGQ5MjdkZCI6Ikc6OGZhYzgzYWMtNzZiMC00MzVmLWFhMzUtOGQ5NTdkZDkyN2RkIiwiUjpURUFNU19PV05FUiI6IlI6VEVBTVNfT1dORVIiLCJFbWFpbDp2aWN0b3JzaG9hZ2FAZ21haWwuY29tIjoiRW1haWw6dmljdG9yc2hvYWdhQGdtYWlsLmNvbSIsImlhdCI6MTY4MTkxODU3OSwic3ViIjoiNWUyNmNmYjAtNTI5Zi00MTdiLWI4ZDItYWJjNDcxZjRjOWRiIiwiZXhwIjoxNjgxOTIyMTc5fQ.lQOsyhR1gajKdzE9IHQEtxhQyUrArctEDZiP9pWVTFY",
+            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
             "maxLength": 600,
             "minLength": 300
           }
@@ -23598,7 +23614,7 @@
         "properties": {
           "customerAccountNumber": {
             "type": "string",
-            "example": "0174534423"
+            "example": "0123456789"
           },
           "bankCode": {
             "type": "string",
@@ -23606,7 +23622,7 @@
           },
           "customerName": {
             "type": "string",
-            "example": "Kolapo Ojo"
+            "example": "Jane Doe"
           },
           "customerAddress": {
             "type": "string",
@@ -23614,7 +23630,7 @@
           },
           "customerAccountName": {
             "type": "string",
-            "example": "Kolapo Ojo"
+            "example": "Jane Doe"
           },
           "amount": {
             "type": "number",
@@ -23648,7 +23664,7 @@
           },
           "customerPhoneNumber": {
             "type": "string",
-            "example": "0807882343"
+            "example": "08012345678"
           },
           "merchantReference": {
             "type": "string",
@@ -23667,7 +23683,7 @@
           },
           "customerEmail": {
             "type": "string",
-            "example": "kolapo@gmail.com"
+            "example": "jane.doe@example.com"
           },
           "startImmediately": {
             "type": "boolean",
@@ -24095,7 +24111,7 @@
               },
               "customerAccountName": {
                 "type": "string",
-                "example": "Kolapo Ojo"
+                "example": "Jane Doe"
               },
               "bankCode": {
                 "type": "string",
@@ -24108,7 +24124,7 @@
               },
               "customerName": {
                 "type": "string",
-                "example": "Kolapo Ojo"
+                "example": "Jane Doe"
               },
               "customerAddress": {
                 "type": "string",
@@ -24116,7 +24132,7 @@
               },
               "customerEmail": {
                 "type": "string",
-                "example": "kolapo@gmail.com"
+                "example": "jane.doe@example.com"
               },
               "customerPhoneNumber": {
                 "type": "string",
@@ -24212,7 +24228,7 @@
             "properties": {
               "customerAccountName": {
                 "type": "string",
-                "example": "Kolapo Ojo"
+                "example": "Jane Doe"
               },
               "mandateId": {
                 "type": "string",
