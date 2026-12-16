@@ -2649,7 +2649,7 @@
         "tags": ["Virtual Accounts"]
       }
     },
-    "/v1/accounts/virtual/{accountRef}": {
+    "/v1/accounts/virtual/{identifier}": {
       "put": {
         "description": "You can use this endpoint to update a virtual account.",
         "operationId": "Update a virtual account",
@@ -2677,10 +2677,10 @@
             "required": true
           },
           {
-            "description": "The account reference of the virtual account to be updated.",
+            "description": "The `accountRef` of the virtual account to be updated (the reference you set when creating it).",
             "example": "3UixJxjfeEZacxYbiNNAJa5R4e9DR",
             "in": "path",
-            "name": "accountRef",
+            "name": "identifier",
             "required": true,
             "schema": {
               "type": "string",
@@ -2823,10 +2823,10 @@
             "required": true
           },
           {
-            "description": "The account reference of the virtual account to be fetched.",
+            "description": "The `accountRef` of the virtual account to be fetched (the reference you set when creating it).",
             "example": "3UixJxjfeEZacxYbiNNAJa5R4e9DR",
             "in": "path",
-            "name": "accountRef",
+            "name": "identifier",
             "required": true,
             "schema": {
               "type": "string",
@@ -2969,10 +2969,10 @@
             "required": true
           },
           {
-            "description": "The account reference of the virtual account to be expired.",
+            "description": "The `accountRef` of the virtual account to be expired (the reference you set when creating it).",
             "example": "3UixJxjfeEZacxYbiNNAJa5R4e9DR",
             "in": "path",
-            "name": "accountRef",
+            "name": "identifier",
             "required": true,
             "schema": {
               "type": "string",
@@ -3098,6 +3098,168 @@
         ],
         "summary": "Expire a virtual account",
         "tags": ["Virtual Accounts"]
+      },
+      "post": {
+        "description": "You can use this endpoint to create a virtual account to receive payments for a sub account. Funds sent to the virtual account is collected in the sub account specified",
+        "operationId": "Create virtual account for a sub Account",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateVirtualAccountRequest"
+              }
+            }
+          },
+          "description": "The request payload required to create a virtual account",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "example": "00",
+                      "description": "Response Code"
+                    },
+                    "description": {
+                      "type": "string",
+                      "example": "Success",
+                      "description": "Response description"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/CreateVirtualAccountResponse"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "description",
+                    "data"
+                  ]
+                }
+              }
+            },
+            "description": "Virtual account creation successful.",
+            "headers": {
+              "X-Rate-Limit-Limit": {
+                "description": "The number of allowed requests in the current period",
+                "schema": {
+                  "type": "string",
+                  "example": "40"
+                }
+              },
+              "X-Rate-Limit-Remaining": {
+                "description": "The number of remaining requests in the current period",
+                "schema": {
+                  "type": "string",
+                  "example": "39"
+                }
+              },
+              "X-Rate-Limit-Window": {
+                "description": "The specified rate limit window",
+                "schema": {
+                  "type": "string",
+                  "example": "1s"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestError"
+                }
+              }
+            },
+            "description": "The request body sent by merchant did not pass the validation checks"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticationError"
+                }
+              }
+            },
+            "description": "The access_token provided to access the resource is missing or invalid."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthorizationError"
+                }
+              }
+            },
+            "description": "The client does not have the permissions to access this resource"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordNotFoundError"
+                }
+              }
+            },
+            "description": "The record that the client is trying to access does not exist."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitError"
+                }
+              }
+            },
+            "description": "The client has maxed out the number of calls within a time period on this resource."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerError"
+                }
+              }
+            },
+            "description": "Downstream system error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Create virtual account for a sub account",
+        "parameters": [
+          {
+            "description": "The parent accountId of the business.",
+            "in": "header",
+            "name": "accountId",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "890022ce-bae0-45c1-9b9d-ee7872e6ca27"
+            },
+            "required": true
+          },
+          {
+            "description": "The ID of the sub account the virtual account is created for.",
+            "example": "2242b79d-f2cf-4ccc-ada1-e890bd1a9f0e",
+            "in": "path",
+            "name": "identifier",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "Virtual Accounts"
+        ]
       }
     },
     "/v1/checkout/order": {
@@ -10554,170 +10716,6 @@
         "tags": ["Electricity Vending"]
       }
     },
-    "/v1/accounts/virtual/{subAccountId}": {
-      "post": {
-        "description": "You can use this endpoint to create a virtual account to receive payments for a sub account. Funds sent to the virtual account is collected in the sub account specified",
-        "operationId": "Create virtual account for a sub Account",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateVirtualAccountRequest"
-              }
-            }
-          },
-          "description": "The request payload required to create a virtual account",
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "code": {
-                      "type": "string",
-                      "example": "00",
-                      "description": "Response Code"
-                    },
-                    "description": {
-                      "type": "string",
-                      "example": "Success",
-                      "description": "Response description"
-                    },
-                    "data": {
-                      "$ref": "#/components/schemas/CreateVirtualAccountResponse"
-                    }
-                  },
-                  "required": [
-                    "code",
-                    "description",
-                    "data"
-                  ]
-                }
-              }
-            },
-            "description": "Virtual account creation successful.",
-            "headers": {
-              "X-Rate-Limit-Limit": {
-                "description": "The number of allowed requests in the current period",
-                "schema": {
-                  "type": "string",
-                  "example": "40"
-                }
-              },
-              "X-Rate-Limit-Remaining": {
-                "description": "The number of remaining requests in the current period",
-                "schema": {
-                  "type": "string",
-                  "example": "39"
-                }
-              },
-              "X-Rate-Limit-Window": {
-                "description": "The specified rate limit window",
-                "schema": {
-                  "type": "string",
-                  "example": "1s"
-                }
-              }
-            }
-          },
-          "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RequestError"
-                }
-              }
-            },
-            "description": "The request body sent by merchant did not pass the validation checks"
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AuthenticationError"
-                }
-              }
-            },
-            "description": "The access_token provided to access the resource is missing or invalid."
-          },
-          "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AuthorizationError"
-                }
-              }
-            },
-            "description": "The client does not have the permissions to access this resource"
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RecordNotFoundError"
-                }
-              }
-            },
-            "description": "The record that the client is trying to access does not exist."
-          },
-          "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RateLimitError"
-                }
-              }
-            },
-            "description": "The client has maxed out the number of calls within a time period on this resource."
-          },
-          "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ServerError"
-                }
-              }
-            },
-            "description": "Downstream system error."
-          }
-        },
-        "security": [
-          {
-            "BearerAuth": []
-          }
-        ],
-        "summary": "Create virtual account for a sub account",
-        "parameters": [
-          {
-            "description": "The parent accountId of the business.",
-            "in": "header",
-            "name": "accountId",
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "example": "890022ce-bae0-45c1-9b9d-ee7872e6ca27"
-            },
-            "required": true
-          },
-          {
-            "description": "The sub accountId of the business.",
-            "example": "2242b79d-f2cf-4ccc-ada1-e890bd1a9f0e",
-            "in": "path",
-            "name": "subAccountId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "tags": [
-          "Virtual Accounts"
-        ]
-      }
-    },
     "/v1/accounts/virtual/{identifier}/simulate-inflow": {
       "post": {
         "description": "Sandbox only. Simulates a bank transfer into a `SIMULATED` sandbox virtual account. It applies the same checks as a real inflow (account expiry, and sender name when `restrictInflowToAccountName` is `true`), sends the `payment_success` or `payment_failed` webhook, and records a successful inflow so [Transaction requery](/nomba-api-reference/requery/transaction-requery) can return it by `transactionRef`. A rejected inflow returns HTTP 200 with `data.status` set to `REJECTED`. Calling it on a `LIVE` account returns 400.",
@@ -11908,6 +11906,18 @@
       "post": {
         "description": "You can use this endpoint to trigger a payment request on a nomba terminal",
         "operationId": "Send payment request to terminal",
+        "parameters": [
+          {
+            "description": "The ID of the terminal to send the payment request to",
+            "example": "2KUD1234",
+            "in": "path",
+            "name": "terminalId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -21094,11 +21104,6 @@
             "description": "Session ID",
             "example": ""
           },
-          "user_referral_code": {
-            "type": "string",
-            "description": "Referral code",
-            "example": "HABI76745"
-          },
           "amount_charged": {
             "type": "string",
             "description": "Amount charged",
@@ -21128,11 +21133,6 @@
             "type": "string",
             "description": "Agent commision",
             "example": "0.0"
-          },
-          "useV2Fulfilment": {
-            "type": "string",
-            "description": "check fulfulment value",
-            "example": "true"
           }
         },
         "description": "Transaction meta data"
