@@ -10755,7 +10755,7 @@
           "currency": {
             "type": "string",
             "description": "Currency of the money",
-            "enum": ["NGN"],
+            "enum": ["NGN", "USD", "EUR", "GBP", "CDF"],
             "example": "NGN"
           },
           "businessName": {
@@ -11141,7 +11141,7 @@
           "currency": {
             "type": "string",
             "description": "Currency of the money",
-            "enum": ["NGN"],
+            "enum": ["NGN", "USD", "EUR", "GBP", "CDF"],
             "example": "NGN"
           }
         }
@@ -11361,8 +11361,8 @@
           },
           "currency": {
             "type": "string",
-            "description": "currency of the money",
-            "enum": ["NGN"],
+            "description": "ISO 4217 currency code of the order. Supported checkout currencies are NGN, USD, EUR, GBP and CDF. Accounts in the DRC region can only use CDF or USD; any other currency, including NGN, is rejected. Any non-NGN order is settled as an international order and cannot be a split order. Values are case sensitive.",
+            "enum": ["NGN", "USD", "EUR", "GBP", "CDF"],
             "example": "NGN"
           },
           "accountId": {
