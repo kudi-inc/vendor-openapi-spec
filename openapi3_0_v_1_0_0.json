@@ -17180,6 +17180,7 @@
           "Direct Debits"
         ],
         "summary": "Get mandates by filters",
+        "operationId": "List Direct Debit Mandates",
         "parameters": [
           {
             "description": "The parent accountId of the business.",
@@ -17332,6 +17333,7 @@
           "Direct Debits"
         ],
         "summary": "Update mandate status",
+        "operationId": "Update Direct Debit Status",
         "description": "Updates the status of a direct debit mandate (e.g., SUSPEND, ACTIVE).",
         "security": [
           {
@@ -17453,6 +17455,7 @@
           "Direct Debits"
         ],
         "summary": "Debit a mandate",
+        "operationId": "Debit Mandate",
         "description": "Debits a customer's account using an active mandate.",
         "security": [
           {
@@ -17522,6 +17525,7 @@
           "Direct Debits"
         ],
         "summary": "Get Mandate Status",
+        "operationId": "Check Direct Debit Status",
         "description": "Fetches the status of a specific mandate by mandateId.",
         "security": [
           {
@@ -17588,6 +17592,7 @@
           "Direct Debits"
         ],
         "summary": "Get Mandate by ID",
+        "operationId": "Get Mandate",
         "description": "Fetches full details of a specific direct debit mandate using its mandateId.",
         "security": [
           {
@@ -17739,6 +17744,7 @@
           "Direct Debits"
         ],
         "summary": "Create a Direct Debit Mandate",
+        "operationId": "Create Direct Debit",
         "description": "Creates a new direct debit mandate for a customer.",
         "security": [
           {
